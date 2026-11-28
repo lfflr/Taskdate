@@ -138,3 +138,10 @@ Zentrale Übergabe und weitere Meilensteine: [HANDOVER.md](HANDOVER.md) und [DEV
 - **Erfolgreich geprüft:** [NC35-Integration #86](https://github.com/lfflr/Taskdate/actions/runs/46153792979), einschließlich read-only Freigabe (abgewiesener Schreibzugriff), Upgrade auf read-write (Empfänger erstellt korrekt von TaskDate umgewandelte Aufgabe) und abgeschlossener/abgebrochener VTODO-Lebenszyklus. [PHP-/SabreDAV-Prüflauf #172](https://github.com/lfflr/Taskdate/actions/runs/46153792977) ebenfalls erfolgreich. Dieser Test umfasst keine vollständige grafische Nextcloud-Tasks-/Kalender-Abnahme.
 - Ausschließlich Nextcloud 35; keine neuen Tests auf Nextcloud 33 oder 34; keine Freigabe von NC36.
 - Keine produktiven Daten oder Migrationen; `main`, PR-Draft und Veröffentlichung unverändert.
+
+
+### Release-Staging-Absicherung vom 28.11.2026
+
+- Das Installations-Staging übernimmt nur noch explizit freigegebene Laufzeitdateien; die Release-Staging-Prüfung vergleicht die exakte PHP-Dateiliste und erzwingt `min-version=35`, `max-version=35`.
+- [PHP-/SabreDAV-/Paket-CI #182](https://github.com/lfflr/Taskdate/actions/runs/46181696333) bestanden. Kein signiertes Paket und keine App-Store-Freigabe daraus ableiten.
+- Aktuelles einziges automatisches Server-Testziel ist **Nextcloud 35**. NC36+ bleibt ohne gesonderte Freigabe ungetestet.

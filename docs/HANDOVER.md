@@ -10,6 +10,16 @@
 **Verifizierter Versionsmatrix-Code-Stand:** `081b7e71bed073b24c026694abc9e0acec7520c3`, direkte CalDAV-Tests für Nextcloud 33/34/35 [Run #14](https://github.com/lfflr/Taskdate/actions/runs/46059594089) vollständig bestanden.  
 **Dokumentationsstand:** Aktualisiert nach grünem NC33–35-Matrixlauf; finalen GitHub-Branch-HEAD nach dieser HANDOVER-Aktualisierung gesondert prüfen.
 
+## Aktuelle Priorität – Release-Staging abgesichert (28.11.2026)
+
+- **Gültiges Test- und Freigabeziel:** ausschließlich Nextcloud 35; NC33/34 nicht mehr testen, NC36+ nur nach gesonderter Entscheidung. `appinfo/info.xml` deklariert `min-version=35`, `max-version=35`.
+- `scripts/prepare-release.sh`: explizite Allowlist für die fünf PHP-Laufzeitdateien (Application, Sabre-Plugin, DateParser, TaskWritePolicy, TaskUpdatePlanner). Keine pauschale Kopie mehr des gesamten `lib`-Verzeichnisses in das später signierte Paket.
+- `tests/release_staging_test.sh`: exakte Dateiliste und Versionsgrenzen werden geprüft; Schlüssel und Entwicklungsdateien bleiben ausgeschlossen.
+- **Bestanden:** [PHP-/SabreDAV-/Staging-Test #182](https://github.com/lfflr/Taskdate/actions/runs/46181696333). Ein erster CI-Durchlauf scheiterte nur an falsch quotierten XML-Attributnamen im Testskript; dies wurde korrigiert.
+- **NC35-Lauf:** [Integrationstest #96](https://github.com/lfflr/Taskdate/actions/runs/46181696321); Ergebnis nach Abschluss verifizieren.
+- **Keine Signierung, kein Release, kein Merge**, keine Migrationen und keine produktiven Datenänderungen.
+- Weiterhin offen: echte Tasks-/Kalender-Weboberfläche, externer CalDAV-Client, abschließende UX-/Zeitzonenabnahme sowie App-Store-Zertifikat und Signatur.
+
 ## Übernommene Arbeit
 
 1. Bisheriges post-save `CalendarObjectCreatedEvent`/`CalendarObjectUpdatedEvent`-Handling einschließlich direktem `OCA\\DAV\\CalDAV\\CalDavBackend`-Zugriff aus dem Branch entfernt.

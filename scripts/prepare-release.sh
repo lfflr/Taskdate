@@ -7,9 +7,13 @@ out="${1:-$repo_root/dist}"
 mkdir -p "$out"
 stage="$(mktemp -d)"
 trap 'rm -rf "$stage"' EXIT
-mkdir -p "$stage/taskdate/appinfo" "$stage/taskdate/lib" "$stage/taskdate/img"
+mkdir -p "$stage/taskdate/appinfo" "$stage/taskdate/lib/AppInfo" "$stage/taskdate/lib/Sabre" "$stage/taskdate/img"
 cp "$repo_root/appinfo/info.xml" "$stage/taskdate/appinfo/info.xml"
-cp -R "$repo_root/lib/." "$stage/taskdate/lib/"
+# Explicit runtime allowlist: never copy unknown files from lib/ into a signed package.
+for file in AppInfo/Application.php Sabre/TaskDateSabrePlugin.php DateParser.php TaskWritePolicy.php TaskUpdatePlanner.php; do
+  test -f "$repo_root/lib/$file" || { echo "Missing required runtime file: $file" >&2; exit 1; }
+  cp "$repo_root/lib/$file" "$stage/taskdate/lib/$file"
+done
 cp "$repo_root/img/app.svg" "$stage/taskdate/img/app.svg"
 cp "$repo_root/LICENSE" "$stage/taskdate/LICENSE"
 test -f "$stage/taskdate/appinfo/info.xml"

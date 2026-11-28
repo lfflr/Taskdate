@@ -29,6 +29,10 @@ if (count($xml->types->dav) !== 1
     || (string)$xml->sabre->plugins->plugin !== "OCA\\TaskDate\\Sabre\\TaskDateSabrePlugin") {
   fwrite(STDERR, "Missing declarative DAV plugin registration\n"); exit(1);
 }
+if ((string)$xml->dependencies->nextcloud['min-version'] !== "35"
+    || (string)$xml->dependencies->nextcloud['max-version'] !== "35") {
+  fwrite(STDERR, "TaskDate release currently supports Nextcloud 35 only\\n"); exit(1);
+}
 if ((string)$xml->licence !== "GPL-3.0-only") {
   fwrite(STDERR, "Expected GPL-3.0-only metadata\\n"); exit(1);
 }

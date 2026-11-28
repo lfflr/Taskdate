@@ -16,7 +16,7 @@
 - `scripts/prepare-release.sh`: explizite Allowlist für die fünf PHP-Laufzeitdateien (Application, Sabre-Plugin, DateParser, TaskWritePolicy, TaskUpdatePlanner). Keine pauschale Kopie mehr des gesamten `lib`-Verzeichnisses in das später signierte Paket.
 - `tests/release_staging_test.sh`: exakte Dateiliste und Versionsgrenzen werden geprüft; Schlüssel und Entwicklungsdateien bleiben ausgeschlossen.
 - **Bestanden:** [PHP-/SabreDAV-/Staging-Test #182](https://github.com/lfflr/Taskdate/actions/runs/46181696333). Ein erster CI-Durchlauf scheiterte nur an falsch quotierten XML-Attributnamen im Testskript; dies wurde korrigiert.
-- **NC35-Lauf:** [Integrationstest #96](https://github.com/lfflr/Taskdate/actions/runs/46181696321); Ergebnis nach Abschluss verifizieren.
+- **NC35-Lauf erfolgreich:** [Integrationstest #96](https://github.com/lfflr/Taskdate/actions/runs/46181696321), installierbares Allowlist-Staging und vollständige CalDAV-PUT/GET-Prüfungen bestanden.
 - **Keine Signierung, kein Release, kein Merge**, keine Migrationen und keine produktiven Datenänderungen.
 - Weiterhin offen: echte Tasks-/Kalender-Weboberfläche, externer CalDAV-Client, abschließende UX-/Zeitzonenabnahme sowie App-Store-Zertifikat und Signatur.
 

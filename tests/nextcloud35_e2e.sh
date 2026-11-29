@@ -311,6 +311,36 @@ fetch "manual" "manual-still.ics"
 grep -Fq 'DUE:20261112T120000' "$temp/manual-still.ics"
 echo "PASS: ETag precondition prevents overwrite"
 
+# Conditional writes must preserve standard CalDAV semantics.
+http="$(curl -sS -u "$user:$pass" -D "$temp/conditional-headers" \
+  -o "$temp/conditional-original.ics" -w '%{http_code}' "$calendar/manual.ics")"
+check "$http" "200"
+etag="$(grep -i '^etag:' "$temp/conditional-headers" | tail -n 1 | cut -d: -f2- | tr -d '\r' | sed 's/^[[:space:]]*//')"
+if test -z "$etag"; then
+  echo "FAIL: CalDAV GET lacks ETag" >&2
+  exit 1
+fi
+http="$(curl -sS -u "$user:$pass" -X PUT -H 'Content-Type: text/calendar' \
+  -H "If-Match: $etag" --data-binary @"$temp/conditional-original.ics" \
+  -o "$temp/conditional-updated" -w '%{http_code}' "$calendar/manual.ics")"
+check "$http" "204,201"
+echo "PASS: If-Match with current ETag updates an existing task"
+
+make_ics "create-only" "Neu 261112 1537" ""
+http="$(curl -sS -u "$user:$pass" -X PUT -H 'Content-Type: text/calendar' \
+  -H 'If-None-Match: *' --data-binary @"$temp/create-only.ics" \
+  -o "$temp/create-once" -w '%{http_code}' "$calendar/create-only.ics")"
+check "$http" "201"
+fetch "create-only" "create-only-after.ics"
+grep -Fq 'DUE:20261112T153700' "$temp/create-only-after.ics"
+http="$(curl -sS -u "$user:$pass" -X PUT -H 'Content-Type: text/calendar' \
+  -H 'If-None-Match: *' --data-binary @"$temp/create-only.ics" \
+  -o "$temp/create-twice" -w '%{http_code}' "$calendar/create-only.ics")"
+check "$http" "412"
+fetch "create-only" "create-only-still.ics"
+grep -Fq 'DUE:20261112T153700' "$temp/create-only-still.ics"
+echo "PASS: If-None-Match protects an existing task"
+
 http="$(curl -sS -u "$user:incorrect-password" -X PUT -H 'Content-Type: text/calendar' \
   --data-binary @"$temp/auto.ics" -o "$temp/unauth" -w '%{http_code}' "$calendar/unauth.ics")"
 check "$http" "401,403"

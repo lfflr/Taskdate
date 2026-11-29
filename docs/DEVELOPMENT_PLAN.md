@@ -71,3 +71,9 @@ Der technische CalDAV-Serverteil von P2 ist auf Nextcloud 33, 34 und 35 bestande
 - Das Installations-Staging übernimmt nur noch explizit freigegebene Laufzeitdateien; die Release-Staging-Prüfung vergleicht die exakte PHP-Dateiliste und erzwingt `min-version=35`, `max-version=35`.
 - [PHP-/SabreDAV-/Paket-CI #182](https://github.com/lfflr/Taskdate/actions/runs/46181696333) bestanden. Kein signiertes Paket und keine App-Store-Freigabe daraus ableiten.
 - Aktuelles einziges automatisches Server-Testziel ist **Nextcloud 35**. NC36+ bleibt ohne gesonderte Freigabe ungetestet.
+
+
+### Weiterer NC35-Serverabnahmeschritt (29.11.2026)
+
+- [x] Echte CalDAV-`If-Match`-Aktualisierung mit gültigem ETag sowie `If-None-Match: *` für einmaliges Anlegen und Abweisen der Dublette geprüft. [NC35-Test #101](https://github.com/lfflr/Taskdate/actions/runs/46225929506) und [PHP-Test #187](https://github.com/lfflr/Taskdate/actions/runs/46225929514) erfolgreich.
+- [ ] Nextcloud Tasks und Calendar im Browser, Drittclients sowie App-Store-Signierung weiterhin gebündelt offen.

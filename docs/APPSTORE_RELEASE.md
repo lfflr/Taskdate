@@ -145,3 +145,8 @@ Zentrale Übergabe und weitere Meilensteine: [HANDOVER.md](HANDOVER.md) und [DEV
 - Das Installations-Staging übernimmt nur noch explizit freigegebene Laufzeitdateien; die Release-Staging-Prüfung vergleicht die exakte PHP-Dateiliste und erzwingt `min-version=35`, `max-version=35`.
 - [PHP-/SabreDAV-/Paket-CI #182](https://github.com/lfflr/Taskdate/actions/runs/46181696333) bestanden. Kein signiertes Paket und keine App-Store-Freigabe daraus ableiten.
 - Aktuelles einziges automatisches Server-Testziel ist **Nextcloud 35**. NC36+ bleibt ohne gesonderte Freigabe ungetestet.
+
+
+### CalDAV-Preconditions (29.11.2026)
+
+Die vollständige isolierte Nextcloud-35-Integrationsteststrecke bestätigt jetzt zusätzlich eine erfolgreiche Aktualisierung mit aktuellem `If-Match`-ETag und das einmalige Erstellen mit `If-None-Match: *`. Ein erneuter Erstellungsversuch wird mit `412` abgewiesen, ohne die zuvor gespeicherte Fälligkeit zu verändern. Nachweise: [NC35 #101](https://github.com/lfflr/Taskdate/actions/runs/46225929506), [PHP #187](https://github.com/lfflr/Taskdate/actions/runs/46225929514). Eine reale Browser-Abnahme und die Signierung sind weiterhin offen.

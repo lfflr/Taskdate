@@ -1,0 +1,40 @@
+name: Downloadable NC35 test ZIP
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/test-package.yml'
+      - 'appinfo/**'
+      - 'lib/**'
+      - 'img/**'
+      - 'scripts/prepare-release.sh'
+      - 'tests/release_staging_test.sh'
+      - 'CHANGELOG.md'
+      - 'LICENSE'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test-install-zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify staging and supported Nextcloud version
+        run: bash tests/release_staging_test.sh
+      - name: Build unsigned test ZIP
+        run: |
+          bash scripts/prepare-release.sh "$RUNNER_TEMP/package"
+          cd "$RUNNER_TEMP/package"
+          zip -qr "$GITHUB_WORKSPACE/TaskDate-0.2.3-NC35-test.zip" taskdate
+          cd "$GITHUB_WORKSPACE"
+          unzip -Z1 TaskDate-0.2.3-NC35-test.zip | grep -Fx 'taskdate/appinfo/info.xml'
+          unzip -p TaskDate-0.2.3-NC35-test.zip taskdate/appinfo/info.xml | grep -F '<nextcloud min-version="35" max-version="35"/>'
+          sha256sum TaskDate-0.2.3-NC35-test.zip > TaskDate-0.2.3-NC35-test.zip.sha256
+      - name: Publish downloadable ZIP for manual testing
+        uses: actions/upload-artifact@v4
+        with:
+          name: TaskDate-0.2.3-NC35-Testpaket
+          path: |
+            TaskDate-0.2.3-NC35-test.zip
+            TaskDate-0.2.3-NC35-test.zip.sha256
+          retention-days: 30
+          if-no-files-found: error

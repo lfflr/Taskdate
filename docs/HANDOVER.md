@@ -181,3 +181,5 @@ Gemäß `docs/DEVELOPMENT_PLAN.md` ist **P2 mit direktem CalDAV-Serververkehr au
 - `CHANGELOG.md` für Kandidat `0.2.3` erstellt; `scripts/prepare-release.sh` packt es zusammen mit der geprüften Runtime-Allowlist ein.
 - `tests/release_staging_test.sh` prüft Vorhandensein und Versionseintrag. Dies ist ein Release-Staging-Test, keine Signatur oder App-Store-Genehmigung.
 - Neue Testläufe ausschließlich NC35. Browser-/Drittclient-Abnahme, Zertifikat und Signierung bleiben offen.
+
+- **Changelog-Paketabnahme erfolgreich:** [PHP-/Staging-CI #189](https://github.com/lfflr/Taskdate/actions/runs/46226339233) und [NC35-Integration #103](https://github.com/lfflr/Taskdate/actions/runs/46226339240), jeweils erfolgreich. Ausgangscode für die Paketergänzung: `b0372be4cc91dda2a43a9c8ea407c1099c9b837b`; der überprüfte Staging-Commit ist `c76270dc79005088fc0d2c7e73a85c267bf87e6a`.

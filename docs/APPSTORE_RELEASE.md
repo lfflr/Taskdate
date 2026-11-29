@@ -155,3 +155,5 @@ Die vollständige isolierte Nextcloud-35-Integrationsteststrecke bestätigt jetz
 ### Versionshinweise im App Store (29.11.2026)
 
 Der App Store liest die Versionshinweise aus `CHANGELOG.md` im App-Paket. Für den Kandidaten `0.2.3` liegt nun ein Abschnitt `## 0.2.3` vor. Das Staging nimmt `CHANGELOG.md` in das später zu signierende Verzeichnis auf, und ein Test kontrolliert, dass der Eintrag zur aktuellen Version vorhanden ist. Es wurde **kein** signiertes Release erstellt. <https://github.com/nextcloud/appstore/blob/master/docs/developer.rst>
+
+- **Verifiziert am 29.11.2026:** Die im App-Paket enthaltene `CHANGELOG.md` mit Abschnitt `## 0.2.3` wurde über [PHP-/Paket-CI #189](https://github.com/lfflr/Taskdate/actions/runs/46226339233) geprüft; [NC35-CalDAV-Test #103](https://github.com/lfflr/Taskdate/actions/runs/46226339240) ist erfolgreich. Die eigentliche App-Zertifikatsbeantragung und signierte Veröffentlichung bleiben gesondert offen.

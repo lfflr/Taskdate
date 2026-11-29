@@ -43,12 +43,12 @@ bash tests/release_staging_test.sh
 bash scripts/check-release-blockers.sh
 ```
 
-Composer und `vendor/` werden ausschließlich für Entwicklungstests verwendet und **nicht** in die App gepackt. Der Test `sabre_put_test.php` verwendet echte SabreDAV-Request- und iCalendar-Objekte. Zusätzlich führt [GitHub Actions – Nextcloud 33–35 Integration](https://github.com/lfflr/Taskdate/actions/runs/46059594089) die Installations- und CalDAV-PUT/GET-Tests in getrennten vollständigen Docker-Nextcloud-33-, -34- und -35-Instanzen mit aktivierter App aus. Alle drei automatisierten Servertests sind bestanden. Ein separater [NC35-Zweibenutzer-/Sicherheitstest](https://github.com/lfflr/Taskdate/actions/runs/46059313311) bestätigt Cross-User-ACL und ETag-Schutz. Diese Tests ersetzen keinen Nextcloud-Tasks-Browser- und Drittclient-Test.
+Composer und `vendor/` werden ausschließlich für Entwicklungstests verwendet und **nicht** in die App gepackt. Der Test `sabre_put_test.php` verwendet echte SabreDAV-Request- und iCalendar-Objekte. Der aktuelle [Nextcloud-35-Integrationstest](https://github.com/lfflr/Taskdate/actions/runs/46226339240) installiert TaskDate aus dem geprüften Laufzeitpaket auf einer isolierten Nextcloud 35 und prüft echte CalDAV-Operationen, einschließlich Kalenderfreigaben und HTTP-Bedingungen. Die [PHP-/SabreDAV-/Release-Staging-Prüfung](https://github.com/lfflr/Taskdate/actions/runs/46226339233) ist ebenfalls erfolgreich. Frühere NC33/34-Testläufe sind nur historische Nachweise und gehören nicht mehr zur Zielplattform. Diese Tests ersetzen keinen Nextcloud-Tasks-Browser- und Drittclient-Test.
 
 ## Testinstallation und App Store
 
 Für eine manuelle Testinstallation die App-Dateien unter `custom_apps/taskdate/` ablegen und mit `php occ app:enable taskdate` aktivieren. Vorher ein Backup bzw. eine separate Testinstanz verwenden.
 
-Die Freigabeschritte, Testmatrix, Signierung und verbleibenden Punkte stehen in [docs/APPSTORE_RELEASE.md](docs/APPSTORE_RELEASE.md). Der aktive Entwicklungsstand und die Übergabe stehen in [docs/HANDOVER.md](docs/HANDOVER.md).
+Die Versionshinweise für diesen Veröffentlichungskandidaten stehen in [CHANGELOG.md](CHANGELOG.md). Die Freigabeschritte, Testmatrix, Signierung und verbleibenden Punkte stehen in [docs/APPSTORE_RELEASE.md](docs/APPSTORE_RELEASE.md). Der aktive Entwicklungsstand und die Übergabe stehen in [docs/HANDOVER.md](docs/HANDOVER.md).
 
 Lizenz: GPL-3.0 (siehe `LICENSE`).

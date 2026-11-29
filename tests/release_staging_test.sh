@@ -5,7 +5,7 @@ tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 bash "$repo_root/scripts/prepare-release.sh" "$tmp"
 app="$tmp/taskdate"
-for file in appinfo/info.xml lib/AppInfo/Application.php lib/Sabre/TaskDateSabrePlugin.php lib/DateParser.php lib/TaskWritePolicy.php lib/TaskUpdatePlanner.php img/app.svg LICENSE; do
+for file in appinfo/info.xml lib/AppInfo/Application.php lib/Sabre/TaskDateSabrePlugin.php lib/DateParser.php lib/TaskWritePolicy.php lib/TaskUpdatePlanner.php img/app.svg LICENSE CHANGELOG.md; do
   test -f "$app/$file" || { echo "Missing runtime file: $file" >&2; exit 1; }
 done
 # Only the reviewed runtime PHP files may be included in a signed package.
@@ -14,6 +14,10 @@ expected_php="$(printf '%s\n' AppInfo/Application.php DateParser.php Sabre/TaskD
 if test "$actual_php" != "$expected_php"; then
   echo "Unexpected or missing PHP runtime files in staged package" >&2
   printf 'Actual:\n%s\nExpected:\n%s\n' "$actual_php" "$expected_php" >&2
+  exit 1
+fi
+if ! grep -Fxq '## 0.2.3' "$app/CHANGELOG.md"; then
+  echo "App Store changelog entry for version 0.2.3 is missing" >&2
   exit 1
 fi
 if find "$app" -type f \( -name '*.key' -o -name '*.csr' -o -name '*.pem' -o -name 'signature.json' \) | grep -q .; then

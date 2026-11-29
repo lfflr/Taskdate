@@ -16,6 +16,7 @@ for file in AppInfo/Application.php Sabre/TaskDateSabrePlugin.php DateParser.php
 done
 cp "$repo_root/img/app.svg" "$stage/taskdate/img/app.svg"
 cp "$repo_root/LICENSE" "$stage/taskdate/LICENSE"
+cp "$repo_root/CHANGELOG.md" "$stage/taskdate/CHANGELOG.md"
 test -f "$stage/taskdate/appinfo/info.xml"
 test -f "$stage/taskdate/lib/AppInfo/Application.php"
 test -f "$stage/taskdate/lib/Sabre/TaskDateSabrePlugin.php"

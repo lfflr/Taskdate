@@ -174,3 +174,10 @@ Gemäß `docs/DEVELOPMENT_PLAN.md` ist **P2 mit direktem CalDAV-Serververkehr au
 - Commit der Teständerung: `0fe104ed1f50b40ca7ec80acb40b7393911af563`. Keine Laufzeitcode- oder Datenbankmigrationen. Keine produktiven Daten verändert.
 - Zielumgebung weiterhin ausschließlich Nextcloud 35; NC36+ erst nach separater Freigabe. PR #1 bleibt Entwurf; keine öffentliche Veröffentlichung.
 - Weiterhin offen: reale Nextcloud-Tasks-/Kalender-UI, externer CalDAV-Client und App-Store-Zertifikat/Signatur.
+
+
+## App-Store-Changelog (29.11.2026)
+
+- `CHANGELOG.md` für Kandidat `0.2.3` erstellt; `scripts/prepare-release.sh` packt es zusammen mit der geprüften Runtime-Allowlist ein.
+- `tests/release_staging_test.sh` prüft Vorhandensein und Versionseintrag. Dies ist ein Release-Staging-Test, keine Signatur oder App-Store-Genehmigung.
+- Neue Testläufe ausschließlich NC35. Browser-/Drittclient-Abnahme, Zertifikat und Signierung bleiben offen.

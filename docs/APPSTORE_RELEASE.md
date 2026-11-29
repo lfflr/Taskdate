@@ -150,3 +150,8 @@ Zentrale Übergabe und weitere Meilensteine: [HANDOVER.md](HANDOVER.md) und [DEV
 ### CalDAV-Preconditions (29.11.2026)
 
 Die vollständige isolierte Nextcloud-35-Integrationsteststrecke bestätigt jetzt zusätzlich eine erfolgreiche Aktualisierung mit aktuellem `If-Match`-ETag und das einmalige Erstellen mit `If-None-Match: *`. Ein erneuter Erstellungsversuch wird mit `412` abgewiesen, ohne die zuvor gespeicherte Fälligkeit zu verändern. Nachweise: [NC35 #101](https://github.com/lfflr/Taskdate/actions/runs/46225929506), [PHP #187](https://github.com/lfflr/Taskdate/actions/runs/46225929514). Eine reale Browser-Abnahme und die Signierung sind weiterhin offen.
+
+
+### Versionshinweise im App Store (29.11.2026)
+
+Der App Store liest die Versionshinweise aus `CHANGELOG.md` im App-Paket. Für den Kandidaten `0.2.3` liegt nun ein Abschnitt `## 0.2.3` vor. Das Staging nimmt `CHANGELOG.md` in das später zu signierende Verzeichnis auf, und ein Test kontrolliert, dass der Eintrag zur aktuellen Version vorhanden ist. Es wurde **kein** signiertes Release erstellt. <https://github.com/nextcloud/appstore/blob/master/docs/developer.rst>

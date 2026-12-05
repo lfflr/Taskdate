@@ -1,11 +1,8 @@
 # Changelog
 
-## [Unreleased]
-
-- Nextcloud Tasks browser, external CalDAV clients and final App Store release acceptance remain pending.
-
 ## 0.2.3
 
+- Add an opt-in calendar event for timed task deadlines. The linked event follows due-date edits and is removed when the task no longer has a timed deadline.
 - Switch to the declaratively registered SabreDAV integration, using Nextcloud's normal CalDAV storage path instead of internal DAV backend writes.
 - Recognize date and time expressions in task titles and clean the consumed time from the title.
 - Keep manually chosen or removed due dates unchanged, including during subsequent saves.

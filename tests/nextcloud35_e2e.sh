@@ -82,6 +82,63 @@ if grep -Eq '^DUE(;|:)' "$temp/removed-after.ics"; then
 fi
 echo "PASS: manually deleted DUE not recreated"
 
+# A dedicated events calendar mirrors timed tasks only when explicitly selected.
+event_calendar="$base/remote.php/dav/calendars/$user/taskdate-e2e-events"
+sed -e 's/TaskDate E2E/TaskDate E2E Events/' -e 's/name="VTODO"/name="VEVENT"/' "$temp/calendar.xml" > "$temp/event-calendar.xml"
+http="$(curl -sS -u "$user:$pass" -X MKCALENDAR -H 'Content-Type: application/xml' \
+  --data-binary @"$temp/event-calendar.xml" -o /dev/null -w '%{http_code}' "$event_calendar/")"
+check "$http" "201,204"
+
+mirror_url() {
+  local digest
+  digest="$(printf 'calendars/%s/taskdate-e2e/%s.ics' "$user" "$1" | sha256sum | cut -d ' ' -f 1)"
+  printf '%s/taskdate-%s.ics' "$event_calendar" "$digest"
+}
+
+check_mirror() {
+  http="$(curl -sS -u "$user:$pass" -o "$temp/mirror-result.ics" -w '%{http_code}' "$(mirror_url "$1")")"
+  check "$http" "$2"
+}
+
+make_ics "mirror" "QA Termin 261218 1405" ""
+put "mirror" "$temp/mirror.ics" "put-mirror-off"
+check_mirror "mirror" "404"
+docker exec -u www-data taskdate-nc35 php occ user:setting "$user" taskdate event_calendar taskdate-e2e-events
+put "mirror" "$temp/mirror.ics" "put-mirror-on"
+check_mirror "mirror" "200"
+grep -Fxq 'BEGIN:VEVENT' <(tr -d '\r' < "$temp/mirror-result.ics")
+grep -Fxq 'SUMMARY:QA Termin 261218' <(tr -d '\r' < "$temp/mirror-result.ics")
+grep -Fxq 'DTSTART:20261218T130500Z' <(tr -d '\r' < "$temp/mirror-result.ics")
+grep -Fxq 'TRANSP:TRANSPARENT' <(tr -d '\r' < "$temp/mirror-result.ics")
+cp "$temp/mirror-result.ics" "$temp/mirror-event-original.ics"
+fetch "mirror" "mirror-source.ics"
+put "mirror" "$temp/mirror-source.ics" "put-mirror-repeat"
+check_mirror "mirror" "200"
+cmp "$temp/mirror-event-original.ics" "$temp/mirror-result.ics"
+echo "PASS: enabled mirror creates a stable, transparent VEVENT"
+
+sed -e 's/SUMMARY:QA Termin 261218/SUMMARY:QA Termin 261219/' "$temp/mirror-source.ics" > "$temp/mirror-moved.ics"
+put "mirror" "$temp/mirror-moved.ics" "put-mirror-move"
+check_mirror "mirror" "200"
+grep -Fxq 'DTSTART:20261219T130500Z' <(tr -d '\r' < "$temp/mirror-result.ics")
+fetch "mirror" "mirror-source.ics"
+sed '/^DUE:/d' "$temp/mirror-source.ics" > "$temp/mirror-no-due.ics"
+put "mirror" "$temp/mirror-no-due.ics" "put-mirror-no-due"
+check_mirror "mirror" "404"
+
+make_ics "mirror-allday" "QA Ganztag 261218" ""
+put "mirror-allday" "$temp/mirror-allday.ics" "put-mirror-allday"
+check_mirror "mirror-allday" "404"
+
+make_ics "mirror-delete" "QA Loeschen 261218 1405" ""
+put "mirror-delete" "$temp/mirror-delete.ics" "put-mirror-delete"
+check_mirror "mirror-delete" "200"
+http="$(curl -sS -u "$user:$pass" -X DELETE -o /dev/null -w '%{http_code}' "$calendar/mirror-delete.ics")"
+check "$http" "204"
+check_mirror "mirror-delete" "404"
+docker exec -u www-data taskdate-nc35 php occ user:setting "$user" taskdate event_calendar --delete
+echo "PASS: mirror moves in place and disappears for date removal, date-only tasks and deleted tasks"
+
 
 # Repeat and malformed content should never receive TaskDate's auto-due.
 make_ics "recurring" "Wiederkehrend 261112 1530" "RRULE:FREQ=DAILY;COUNT=3"

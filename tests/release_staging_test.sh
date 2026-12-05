@@ -5,12 +5,12 @@ tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 bash "$repo_root/scripts/prepare-release.sh" "$tmp"
 app="$tmp/taskdate"
-for file in appinfo/info.xml lib/AppInfo/Application.php lib/Sabre/TaskDateSabrePlugin.php lib/DateParser.php lib/TaskWritePolicy.php lib/TaskUpdatePlanner.php img/app.svg LICENSE CHANGELOG.md; do
+for file in appinfo/info.xml appinfo/routes.php lib/AppInfo/Application.php lib/Controller/EventCalendarController.php lib/Sabre/TaskDateSabrePlugin.php lib/Sabre/TaskEventMirror.php lib/Settings/Personal.php lib/DateParser.php lib/TaskWritePolicy.php lib/TaskUpdatePlanner.php img/app.svg js/personal.js templates/personal.php LICENSE CHANGELOG.md; do
   test -f "$app/$file" || { echo "Missing runtime file: $file" >&2; exit 1; }
 done
 # Only the reviewed runtime PHP files may be included in a signed package.
 actual_php="$(find "$app/lib" -type f -name '*.php' | sed "s#^$app/lib/##" | LC_ALL=C sort)"
-expected_php="$(printf '%s\n' AppInfo/Application.php DateParser.php Sabre/TaskDateSabrePlugin.php TaskUpdatePlanner.php TaskWritePolicy.php | LC_ALL=C sort)"
+expected_php="$(printf '%s\n' AppInfo/Application.php Controller/EventCalendarController.php DateParser.php Sabre/TaskDateSabrePlugin.php Sabre/TaskEventMirror.php Settings/Personal.php TaskUpdatePlanner.php TaskWritePolicy.php | LC_ALL=C sort)"
 if test "$actual_php" != "$expected_php"; then
   echo "Unexpected or missing PHP runtime files in staged package" >&2
   printf 'Actual:\n%s\nExpected:\n%s\n' "$actual_php" "$expected_php" >&2

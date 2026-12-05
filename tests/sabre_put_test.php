@@ -7,6 +7,7 @@ require_once __DIR__ . '/../vendor/autoload.php';
 require_once __DIR__ . '/../lib/DateParser.php';
 require_once __DIR__ . '/../lib/TaskWritePolicy.php';
 require_once __DIR__ . '/../lib/TaskUpdatePlanner.php';
+require_once __DIR__ . '/../lib/Sabre/TaskEventMirror.php';
 require_once __DIR__ . '/../lib/Sabre/TaskDateSabrePlugin.php';
 
 use OCA\TaskDate\Sabre\TaskDateSabrePlugin;

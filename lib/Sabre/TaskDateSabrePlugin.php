@@ -28,7 +28,10 @@ final class TaskDateSabrePlugin extends ServerPlugin {
      * An explicit resolver is only needed in isolated SabreDAV tests.
      * In Nextcloud, use the public user-aware IDateTimeZone service.
      */
-    public function __construct(private ?Closure $timezoneResolver = null) {
+    public function __construct(
+        private ?Closure $timezoneResolver = null,
+        private ?Closure $eventCalendarResolver = null,
+    ) {
     }
 
     private function resolveUserTimeZone(): DateTimeZone {
@@ -60,6 +63,9 @@ final class TaskDateSabrePlugin extends ServerPlugin {
         // method:PUT is emitted afterwards: priority 60 runs before Sabre's
         // CorePlugin handler at the default priority 100.
         $server->on('method:PUT', [$this, 'handlePut'], 60);
+        $mirror = new TaskEventMirror($server, fn () => $this->resolveUserTimeZone(), $this->eventCalendarResolver);
+        $server->on('afterMethod:PUT', [$mirror, 'afterWrite']);
+        $server->on('afterMethod:DELETE', [$mirror, 'afterWrite']);
     }
 
     public function handlePut($request, $response): void {

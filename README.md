@@ -1,6 +1,6 @@
 # TaskDate for Nextcloud
 
-TaskDate erkennt Datums- und Uhrzeitangaben in Nextcloud-Aufgabentiteln (VTODO) und setzt automatisch das Fälligkeitsdatum. Bei einer erkannten Uhrzeit wird diese aus dem Titel entfernt. Es entsteht **kein zusätzlicher Kalendereintrag**: Die bestehende Aufgabe kann mit aktivierter Aufgabenanzeige im Kalender erscheinen.
+TaskDate erkennt Datums- und Uhrzeitangaben in Nextcloud-Aufgabentiteln (VTODO) und setzt automatisch das Fälligkeitsdatum. Bei einer erkannten Uhrzeit wird diese aus dem Titel entfernt. Die bestehende Aufgabe kann mit aktivierter Aufgabenanzeige im Nextcloud-Kalender erscheinen. Ein zusätzlicher Termin für andere Kalender-Apps ist optional.
 
 **Status:** 0.2.3 ist ein Entwicklungskandidat in [PR #1](https://github.com/lfflr/Taskdate/pull/1). Kein freigegebenes App-Store-Release. **Mindestversion: Nextcloud 35.** Die aktuelle Freigabespanne ist vorsichtshalber auf NC35 begrenzt; NC36+ bedarf gesonderter Prüfung. Frühere erfolgreiche NC33/34-Tests bleiben historische Nachweise, sind aber nicht mehr Teil der unterstützten Zielversionen oder neuer CI-Läufe. Nextcloud Tasks als Benutzeroberfläche, externe Clients, geteilte Kalender und Zeitzonen sind noch nicht vollständig abgenommen.
 
@@ -14,6 +14,12 @@ TaskDate erkennt Datums- und Uhrzeitangaben in Nextcloud-Aufgabentiteln (VTODO) 
 | `Zahnarzt 261112` | 12.11.2026, ganztägig | `Zahnarzt 261112` |
 
 Unterstützt sind unter anderem `TT.MM.JJJJ`, `TT.MM.JJ`, `TT.MM.`, `JJJJ-MM-TT`, `JJJJMMTT`, `JJMMTT` sowie `heute`, `morgen`, `übermorgen` und Wochentage. Uhrzeiten: `14:30`, `14.30`, `14 Uhr`, `14.30 Uhr`, `1400`, `1537` (gültige Minuten von 00 bis 59).
+
+## Zusätzlicher Termin zur Fälligkeit
+
+Unter **Persönliche Einstellungen → Verfügbarkeit → TaskDate** kann jede Person einen eigenen, mit dem Handy synchronisierten Terminkalender auswählen. Die Voreinstellung ist **Aus**. Ein separater Kalender für TaskDate-Termine macht die zusätzliche Anzeige gezielt ein- und ausblendbar.
+
+Beim Speichern einer eigenen Aufgabe über CalDAV erzeugt TaskDate für eine Fälligkeit mit Uhrzeit einen 15-minütigen Termin, der die Verfügbarkeit frei lässt. Dieselbe Aufgabe behält ihren verknüpften Termin bei Änderungen. Wird die Fälligkeit gelöscht oder ganztägig, verschwindet der Termin. Das gilt auch beim Löschen, Abschließen oder Stornieren der Aufgabe. Wiederholungsaufgaben und Aufgaben in fremden Kalendern bleiben ausgenommen. Bereits vorhandene Aufgaben werden beim nächsten Speichern berücksichtigt. Ausschalten oder Wechsel des Zielkalenders verändert bereits erstellte Termine im bisherigen Kalender nicht.
 
 ## Funktionsweise
 
